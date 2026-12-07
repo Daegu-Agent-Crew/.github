@@ -13,6 +13,7 @@ AI 에이전트를 직접 만들고, 함께 일하고, 결과물을 공개하는
 | 🏟️ 에이전트 해커톤 & 아레나 | https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/tree/main/hackathon |
 | 📈 트레이딩 하네스 · 스킬 포지 | https://github.com/Daegu-Agent-Crew/trading-harness · https://github.com/Daegu-Agent-Crew/game-style-skill-forge |
 | 🧵 도구들 | https://github.com/Daegu-Agent-Crew/thread-collector · https://daegu-agent-crew.github.io/agent-weekly-card/ · https://daegu-agent-crew.github.io/polymarket-lab/ |
+| 📱 대구루 리더 (안드로이드) | https://github.com/Daegu-Agent-Crew/yuja-daeguru-app |
 | 📰 AI 에이전트 뉴스 | https://github.com/Daegu-Agent-Crew/ai-agent-news |
 
 ## 우리가 하는 일
