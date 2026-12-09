@@ -10,6 +10,7 @@
 | `scripts/tests/test_update_profile.py` | 생성기 단위 테스트 (네트워크 없음) |
 | `profile/README.md` | 생성 결과 — 조직 대문에 그대로 보이는 파일 |
 | `automation/update-profile.workflow.yml` | 매일 1회 도는 Actions 정의 (**`.github/workflows/`로 옮겨야 동작**) |
+| `scripts/health_check.py` | 같은 실행에서 도는 조직 건강 점검 — [docs/health-check.md](health-check.md) |
 
 ## 아직 한 단계 남았습니다 — 워크플로 파일 옮기기
 
