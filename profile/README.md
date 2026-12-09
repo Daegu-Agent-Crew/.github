@@ -29,7 +29,7 @@
 
 **범례** 🟢 14일 이내 · 🟡 15~60일 · ⚪ 60일+ (계층마다 하단 접힘) · 🛠️ 마지막 작업 커밋(사람·에이전트) · 🤖 마지막 정기 자동 커밋(스케줄·봇) · ✅/❌/⏳/⏸/— 최근 Actions 결과 · 🗄️ 아카이브
 
-공개 저장소 **27개** · 🟢 17 · 🟡 2 · ⚪ 8 · 마지막 갱신 **2026-12-09 22:55 KST**
+공개 저장소 **27개** · 🟢 17 · 🟡 2 · ⚪ 8 · 마지막 갱신 **2026-12-09 23:13 KST**
 
 ---
 
@@ -82,7 +82,7 @@
 🟢 4 · 🟡 0 · ⚪ 0
 
 - 🟢 **[game-studio-infra](https://github.com/Daegu-Agent-Crew/game-studio-infra)** — L0~L3 계층형 3D 게임 인프라 — 라인바운드 3D 제작 기반
-  <sub>🛠️ 12-09 · 🤖 — · ✅ CI 12-09</sub>
+  <sub>🛠️ 12-09 · 🤖 12-09 · ⏳ CI 12-09</sub>
 - 🟢 **[polymarket-lab](https://github.com/Daegu-Agent-Crew/polymarket-lab)** — 폴리마켓 예측시장 대시보드 — GitHub Actions 수집 + 메인 에이전트 주기 처리 (CLE3-1)
   <sub>🛠️ 12-08 · 🤖 12-09 · ✅ CI 12-09</sub>
 - 🟢 **[trading-harness](https://github.com/Daegu-Agent-Crew/trading-harness)** — 3계층 결정론적 트레이딩 하네스 — AI 제안·코드 실행·실패 데이터 학습 루프
@@ -101,9 +101,9 @@
 🟢 8 · 🟡 2 · ⚪ 7
 
 - 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
-  <sub>🛠️ 12-09 · 🤖 — · — CI</sub>
+  <sub>🛠️ 12-09 · 🤖 — · ⏳ CI 12-09</sub>
 - 🟢 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
-  <sub>🛠️ 12-09 · 🤖 — · ✅ CI 12-09</sub>
+  <sub>🛠️ 12-09 · 🤖 — · ❌ CI 12-09</sub>
 - 🟢 **[ai-agent-news](https://github.com/Daegu-Agent-Crew/ai-agent-news)** — AI 에이전트 뉴스 수집 시스템 — LLM Wiki 구조, 번역·심층 분석
   <sub>🛠️ 12-09 · 🤖 12-07 · ✅ CI 12-09</sub>
 - 🟢 **[yuja-daeguru-app](https://github.com/Daegu-Agent-Crew/yuja-daeguru-app)** — 유자 × 대구루 협업 GitHub 앱
