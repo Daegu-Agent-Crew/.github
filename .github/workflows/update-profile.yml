@@ -54,3 +54,10 @@ jobs:
           git push
           echo "### 대문 갱신 완료" >> "$GITHUB_STEP_SUMMARY"
           git --no-pager show --stat --oneline HEAD | head -5 >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 조직 건강 점검
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ORG: Daegu-Agent-Crew
+        run: python3 scripts/health_check.py
