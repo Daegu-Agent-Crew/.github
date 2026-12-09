@@ -1,11 +1,5 @@
 # Daegu-Agent-Crew 조직 대문(profile/README.md) 자동 갱신
 #
-# ⚠️ 이 파일은 GitHub Actions가 인식하는 위치가 아닙니다.
-#    `.github/workflows/update-profile.yml` 로 옮겨야 매일 자동으로 돕니다.
-#    (이 저장소를 연동한 토큰에 workflows 권한이 없어 .github/workflows/ 아래에 직접 올리지 못했습니다.)
-#    옮기는 방법: GitHub 웹에서 이 파일을 열고 ✏️ → 파일 이름을
-#    .github/workflows/update-profile.yml 로 바꿔 커밋. 내용은 그대로 두면 됩니다.
-#
 # 하는 일: https://github.com/Daegu-Agent-Crew/.github/blob/main/docs/profile-automation.md
 
 name: Update org profile
