@@ -1,0 +1,62 @@
+# Daegu-Agent-Crew 조직 대문(profile/README.md) 자동 갱신
+#
+# ⚠️ 이 파일은 GitHub Actions가 인식하는 위치가 아닙니다.
+#    `.github/workflows/update-profile.yml` 로 옮겨야 매일 자동으로 돕니다.
+#    (이 저장소를 연동한 토큰에 workflows 권한이 없어 .github/workflows/ 아래에 직접 올리지 못했습니다.)
+#    옮기는 방법: GitHub 웹에서 이 파일을 열고 ✏️ → 파일 이름을
+#    .github/workflows/update-profile.yml 로 바꿔 커밋. 내용은 그대로 두면 됩니다.
+#
+# 하는 일: https://github.com/Daegu-Agent-Crew/.github/blob/main/docs/profile-automation.md
+
+name: Update org profile
+
+on:
+  schedule:
+    # 매일 00:17 UTC = 09:17 KST
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: update-org-profile
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트
+        run: python3 -m unittest discover -s scripts/tests
+
+      - name: 대문 다시 그리기
+        env:
+          # 다른 저장소의 Actions 실행 결과까지 읽으려면 PROFILE_TOKEN(읽기 권한 PAT)을 만들면 됩니다.
+          # 없으면 기본 GITHUB_TOKEN으로 시도하고, 막히는 저장소는 익명 공개 조회로 넘어갑니다.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          ORG: Daegu-Agent-Crew
+        run: python3 scripts/update_profile.py
+
+      - name: 바뀐 것이 있으면 커밋
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- profile/README.md; then
+            echo "변경 없음 — 커밋하지 않습니다"
+            echo "### 대문 변경 없음" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/README.md
+          git commit -m "chore(profile): 4계층 대문 자동 갱신 $(date -u +%Y-%m-%d)"
+          git push
+          echo "### 대문 갱신 완료" >> "$GITHUB_STEP_SUMMARY"
+          git --no-pager show --stat --oneline HEAD | head -5 >> "$GITHUB_STEP_SUMMARY"

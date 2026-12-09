@@ -1,0 +1,118 @@
+# Daegu-Agent-Crew 4계층 분류표
+#
+# 이 파일은 조직 대문(profile/README.md)을 다시 그리는 scripts/update_profile.py가 읽습니다.
+# 저장소를 어느 계층에 붙일지 정하는 순서:
+#   1) 저장소 GitHub Topic (아래 topics) — 새 레포는 Topic만 달면 layers.yml 수정 없이 분류됩니다.
+#   2) 아래 layers[].repos 명시 목록
+#   3) 둘 다 없으면 대문 하단 "미분류"에 남습니다. (사라지지 않습니다)
+#
+# 지원 문법: 2칸 들여쓰기, key: value, - 목록, - key: value 목록 항목, "" 인용 문자열, # 주석.
+# (앵커·여러 줄 문자열 같은 고급 YAML은 쓰지 않습니다. 스크립트가 줄 번호와 함께 에러를 냅니다.)
+
+version: 1
+
+# 저장소 Topic -> 계층 id
+topics:
+  layer-1-memory: layer-1
+  layer-2-skill: layer-2
+  layer-3-runtime: layer-3
+  layer-4-publishing: layer-4
+
+# "🤖 자동"으로 볼 커밋 작성자 (로그인 또는 작성자 이름, 대소문자 무시).
+# 여기에 없는 봇도 정기(schedule) 워크플로 실행 시각창 안에서 만들어진 커밋이면 자동으로 판정됩니다.
+automation_authors:
+  - github-actions[bot]
+  - dependabot[bot]
+  - renovate[bot]
+  - Daegu-Agent-Crew Bot
+  - polymarket-lab-bot
+  - polymarket-lab-bot[bot]
+
+# 저장소 설명이 비었거나 대문에 맞게 다듬고 싶을 때 (GitHub 설명보다 우선)
+notes:
+  ".github": "조직 대문과 자동화 워크플로 — 이 대문의 원본"
+  game-studio-infra: "L0~L3 계층형 3D 게임 인프라 — 라인바운드 3D 제작 기반"
+  election2663-archive-public: "대구시장 선거 공개 정보 위키 (종료)"
+  context-tree: "메모리 트리 실험 — team-memory-kit로 승계 (종료)"
+  creative-loop-engineering: "창작 루프 v1 — CLE2로 승계 (종료)"
+  ai-nft-agent: "Polygon Amoy NFT 민팅 MVP (종료)"
+  ai-solana-agent: "Solana Devnet NFT DApp 허브 (종료)"
+  creatorflow-solana: "Solana 해커톤 크리에이터 커머스 데모 (종료)"
+  creatorflow2-solana: "Solana 해커톤 크리에이터 커머스 데모 v2 (종료)"
+  creative-loop-engineering5: "CLE5 공개 빌드 — 원본은 비공개 리포 (종료)"
+  cle33: "마션 SF코믹 창작·배포 시스템 (종료)"
+
+layers:
+  - id: layer-1
+    emoji: "🧠"
+    title: "기억·규칙 컴파일"
+    summary: "실패와 결정을 규칙으로 승격시켜, 모든 에이전트가 다음 작업에서 그대로 꺼내 쓰는 계층."
+    outputs: "`AGENTS.md` 규칙 · `failure-trace` · JIT 플레이북 · 요구사항 원장"
+    flow: "JIT 플레이북 주입"
+    hero:
+      - team-memory-kit
+      - agent_builder_public
+      - creative-loop-engineering2
+    repos:
+      - team-memory-kit
+      - agent_builder_public
+      - creative-loop-engineering2
+      - context-tree
+
+  - id: layer-2
+    emoji: "🧩"
+    title: "스킬 생산"
+    summary: "게임·그림체에서 정량 추출한 스타일 스킬 패키지를 만들어 실행 계층에 넘기는 계층."
+    outputs: "4계층 `SKILL.md` 패키지 · `tokens.json` · `shader-tokens.glsl` · `prompts.json`"
+    flow: "스타일 패키지 import"
+    hero:
+      - game-style-skill-forge
+      - three-body-comic-styles
+    repos:
+      - game-style-skill-forge
+      - three-body-comic-styles
+
+  - id: layer-3
+    emoji: "⚙️"
+    title: "실행·QA 런타임"
+    summary: "스킬을 꽂아 앱·게임·전략을 실제로 돌리고, 코드 게이트(임계값)로 통과 여부를 판정하는 계층."
+    outputs: "앱 빌드 산출물 · `qa-thresholds.json` 판정 기록 · 운용 리포트"
+    flow: "게이트를 통과한 결과물만 발행"
+    hero:
+      - game-studio-infra
+      - trading-harness
+      - polymarket-lab
+    repos:
+      - game-studio-infra
+      - trading-harness
+      - polymarket-lab
+      - creative-loop-engineering3
+
+  - id: layer-4
+    emoji: "📦"
+    title: "퍼블리싱·도구"
+    summary: "매일 발행되는 결과물과 크루 밖에서도 바로 쓸 수 있는 도구들."
+    outputs: "매일 발행되는 만화·뉴스·카드 · 공개 게시판 · 안드로이드 리더 앱"
+    hero:
+      - sf-daily
+      - public-board
+      - ai-agent-news
+      - yuja-daeguru-app
+    repos:
+      - sf-daily
+      - ai-agent-news
+      - public-board
+      - yuja-daeguru-app
+      - comic-studio
+      - agent-weekly-card
+      - thread-collector
+      - agent-lab
+      - ".github"
+      - election2663-archive-public
+      - creative-loop-engineering
+      - ai-nft-agent
+      - ai-solana-agent
+      - creatorflow-solana
+      - creatorflow2-solana
+      - creative-loop-engineering5
+      - cle33
