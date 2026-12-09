@@ -8,6 +8,10 @@ import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
+
+import io
+import urllib.error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -252,6 +256,69 @@ class RenderTest(unittest.TestCase):
         records = [fake_record("empty-repo", None, layer="layer-1")]
         text = self.build(records)
         self.assertIn("🛠️ — · 🤖 —", text)
+
+
+class FakeResponse:
+    def __init__(self, body, headers=None):
+        self._body = body.encode("utf-8")
+        self.headers = headers or {}
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+class HttpClientTest(unittest.TestCase):
+    """Actions에서 쓰는 HTTP 전송기 — 실제로는 GITHUB_TOKEN으로 나가는 경로."""
+
+    def test_sends_bearer_token_and_parses_json(self):
+        seen = {}
+
+        def fake_urlopen(req, timeout=0):
+            seen["auth"] = req.get_header("Authorization")
+            seen["accept"] = req.get_header("Accept")
+            seen["url"] = req.full_url
+            return FakeResponse('[{"id": 1}]')
+
+        with mock.patch("urllib.request.urlopen", fake_urlopen):
+            data, _ = u.HttpClient("tok", api_url="https://api.github.com").get(
+                "/orgs/x/repos", {"per_page": 2}
+            )
+        self.assertEqual(data, [{"id": 1}])
+        self.assertEqual(seen["auth"], "Bearer tok")
+        self.assertEqual(seen["url"], "https://api.github.com/orgs/x/repos?per_page=2")
+
+    def test_falls_back_to_anonymous_on_403(self):
+        calls = []
+
+        def fake_urlopen(req, timeout=0):
+            calls.append(req.get_header("Authorization"))
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(
+                    req.full_url, 403, "Forbidden", {}, io.BytesIO(b'{"message":"nope"}')
+                )
+            return FakeResponse('{"ok": true}')
+
+        with mock.patch("urllib.request.urlopen", fake_urlopen):
+            data, _ = u.HttpClient("tok").get("/repos/x/y/actions/runs")
+        self.assertEqual(data, {"ok": True})
+        self.assertEqual(calls, ["Bearer tok", None])
+
+    def test_http_error_without_token_is_raised(self):
+        def fake_urlopen(req, timeout=0):
+            raise urllib.error.HTTPError(
+                req.full_url, 404, "Not Found", {}, io.BytesIO(b'{"message":"gone"}')
+            )
+
+        with mock.patch("urllib.request.urlopen", fake_urlopen):
+            with self.assertRaises(u.HttpFailure) as ctx:
+                u.HttpClient(None).get("/missing")
+        self.assertEqual(ctx.exception.status, 404)
 
 
 class FakeClient:
