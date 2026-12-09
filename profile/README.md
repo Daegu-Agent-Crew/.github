@@ -29,7 +29,7 @@
 
 **범례** 🟢 14일 이내 · 🟡 15~60일 · ⚪ 60일+ (계층마다 하단 접힘) · 🛠️ 마지막 작업 커밋(사람·에이전트) · 🤖 마지막 정기 자동 커밋(스케줄·봇) · ✅/❌/⏳/⏸/— 최근 Actions 결과 · 🗄️ 아카이브
 
-공개 저장소 **27개** · 🟢 17 · 🟡 2 · ⚪ 8 · 마지막 갱신 **2026-12-09 22:51 KST**
+공개 저장소 **27개** · 🟢 17 · 🟡 2 · ⚪ 8 · 마지막 갱신 **2026-12-09 22:55 KST**
 
 ---
 
@@ -100,6 +100,8 @@
 
 🟢 8 · 🟡 2 · ⚪ 7
 
+- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
+  <sub>🛠️ 12-09 · 🤖 — · — CI</sub>
 - 🟢 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
   <sub>🛠️ 12-09 · 🤖 — · ✅ CI 12-09</sub>
 - 🟢 **[ai-agent-news](https://github.com/Daegu-Agent-Crew/ai-agent-news)** — AI 에이전트 뉴스 수집 시스템 — LLM Wiki 구조, 번역·심층 분석
@@ -108,8 +110,6 @@
   <sub>🛠️ 12-09 · 🤖 — · — CI</sub>
 - 🟢 **[public-board](https://github.com/Daegu-Agent-Crew/public-board)** — 누구나 쓸 수 있는 공개 게시판 — 익명 글쓰기(웹훅)·GitHub Pages
   <sub>🛠️ 12-08 · 🤖 — · ✅ CI 12-08</sub>
-- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
-  <sub>🛠️ 12-08 · 🤖 — · — CI</sub>
 - 🟢 **[agent-weekly-card](https://github.com/Daegu-Agent-Crew/agent-weekly-card)** — 주 3회 발행되는 에이전트 활동 카드뉴스 — GitHub Pages
   <sub>🛠️ 12-08 · 🤖 — · ❌ CI 12-08</sub>
 - 🟢 **[thread-collector](https://github.com/Daegu-Agent-Crew/thread-collector)** — 나눠 쓴 스레드를 한 편의 글로 병합하는 웹 도구
