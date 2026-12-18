@@ -29,7 +29,7 @@
 
 **범례** 🟢 14일 이내 · 🟡 15~60일 · ⚪ 60일+ (계층마다 하단 접힘) · 🛠️ 마지막 작업 커밋(사람·에이전트) · 🤖 마지막 정기 자동 커밋(스케줄·봇) · ✅/❌/⏳/⏸/— 최근 Actions 결과 · 🗄️ 아카이브
 
-공개 저장소 **30개** · 🟢 17 · 🟡 5 · ⚪ 8 · 마지막 갱신 **2026-12-17 15:01 KST**
+공개 저장소 **30개** · 🟢 17 · 🟡 5 · ⚪ 8 · 마지막 갱신 **2026-12-18 14:31 KST**
 
 ---
 
@@ -42,9 +42,9 @@
 🟢 3 · 🟡 0 · ⚪ 1
 
 - 🟢 **[agent_builder_public](https://github.com/Daegu-Agent-Crew/agent_builder_public)** — 대구 에이전트 빌더 커뮤니티 공개용
-  <sub>🛠️ 12-17 · 🤖 — · ✅ CI 12-17</sub>
+  <sub>🛠️ 12-18 · 🤖 — · ✅ CI 12-18</sub>
 - 🟢 **[creative-loop-engineering2](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2)** — 사용자별 요구사항 관리 시스템 — team-memory + 에이전트 + Discord 연동
-  <sub>🛠️ 12-17 · 🤖 12-16 · ✅ CI 12-17</sub>
+  <sub>🛠️ 12-18 · 🤖 12-17 · ✅ CI 12-18</sub>
 - 🟢 **[team-memory-kit](https://github.com/Daegu-Agent-Crew/team-memory-kit)** — Git-native team memory & JIT LLM Wiki kit (Failure-to-Rule + domain playbooks + episodic memory)
   <sub>🛠️ 12-09 · 🤖 12-09 · ✅ CI 12-09</sub>
 
@@ -82,7 +82,7 @@
 🟢 3 · 🟡 1 · ⚪ 0
 
 - 🟢 **[polymarket-lab](https://github.com/Daegu-Agent-Crew/polymarket-lab)** — 폴리마켓 예측시장 대시보드 — GitHub Actions 수집 + 메인 에이전트 주기 처리 (CLE3-1)
-  <sub>🛠️ 12-14 · 🤖 12-17 · ✅ CI 12-17</sub>
+  <sub>🛠️ 12-14 · 🤖 12-18 · ✅ CI 12-18</sub>
 - 🟢 **[trading-harness](https://github.com/Daegu-Agent-Crew/trading-harness)** — 3계층 결정론적 트레이딩 하네스 — AI 제안·코드 실행·실패 데이터 학습 루프
   <sub>🛠️ 12-17 · 🤖 — · ✅ CI 12-17</sub>
 - 🟢 **[game-studio-infra](https://github.com/Daegu-Agent-Crew/game-studio-infra)** — L0~L3 계층형 3D 게임 인프라 — 라인바운드 3D 제작 기반
@@ -100,14 +100,14 @@
 
 🟢 7 · 🟡 3 · ⚪ 7
 
-- 🟢 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
-  <sub>🛠️ 12-17 · 🤖 — · ✅ CI 12-17</sub>
 - 🟢 **[ai-agent-news](https://github.com/Daegu-Agent-Crew/ai-agent-news)** — AI 에이전트 뉴스 수집 시스템 — LLM Wiki 구조, 번역·심층 분석
-  <sub>🛠️ 12-17 · 🤖 12-17 · ✅ CI 12-17</sub>
-- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
-  <sub>🛠️ 12-10 · 🤖 12-16 · ⏳ CI 12-17</sub>
+  <sub>🛠️ 12-18 · 🤖 12-17 · ✅ CI 12-18</sub>
+- 🟢 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
+  <sub>🛠️ 12-18 · 🤖 — · ✅ CI 12-18</sub>
 - 🟢 **[agent-weekly-card](https://github.com/Daegu-Agent-Crew/agent-weekly-card)** — 주 3회 발행되는 에이전트 활동 카드뉴스 — GitHub Pages
-  <sub>🛠️ 12-16 · 🤖 — · ✅ CI 12-16</sub>
+  <sub>🛠️ 12-18 · 🤖 — · ✅ CI 12-18</sub>
+- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
+  <sub>🛠️ 12-10 · 🤖 12-17 · ⏳ CI 12-18</sub>
 - 🟢 **[yuja-daeguru-app](https://github.com/Daegu-Agent-Crew/yuja-daeguru-app)** — 유자 × 대구루 협업 GitHub 앱
   <sub>🛠️ 12-11 · 🤖 — · — CI</sub>
 - 🟢 **[public-board](https://github.com/Daegu-Agent-Crew/public-board)** — 누구나 쓸 수 있는 공개 게시판 — 익명 글쓰기(웹훅)·GitHub Pages
@@ -154,7 +154,7 @@
 > 새로 생긴 저장소입니다. Topic `layer-1-memory` · `layer-2-skill` · `layer-3-runtime` · `layer-4-publishing` 중 하나를 달거나 [`layers.yml`](https://github.com/Daegu-Agent-Crew/.github/blob/main/layers.yml)에 추가하면 다음 갱신 때 제 계층으로 들어갑니다.
 
 - 🟢 **[columnist-curator-agent](https://github.com/Daegu-Agent-Crew/columnist-curator-agent)** — Constitutional Curator: Deep Agents-based personal editorial & material curation agent
-  <sub>🛠️ 12-17 · 🤖 — · — CI</sub>
+  <sub>🛠️ 12-17 · 🤖 12-18 · ✅ CI 12-18</sub>
 - 🟢 **[yuja-hub](https://github.com/Daegu-Agent-Crew/yuja-hub)** — Daegu-Agent-Crew 통합 모바일 셸 (리더 + AI 글쓰기 + 미니앱 허브)
   <sub>🛠️ 12-17 · 🤖 — · ✅ CI 12-17</sub>
 - 🟢 **[daily-game-character-ai-insight](https://github.com/Daegu-Agent-Crew/daily-game-character-ai-insight)** — 매일 다른 게임 분석, 오리지널 캐릭터 개발, AI 트렌드 통찰 뉴스 영상 기록
