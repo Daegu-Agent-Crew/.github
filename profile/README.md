@@ -29,7 +29,7 @@
 
 **범례** 🟢 14일 이내 · 🟡 15~60일 · ⚪ 60일+ (계층마다 하단 접힘) · 🛠️ 마지막 작업 커밋(사람·에이전트) · 🤖 마지막 정기 자동 커밋(스케줄·봇) · ✅/❌/⏳/⏸/— 최근 Actions 결과 · 🗄️ 아카이브
 
-공개 저장소 **31개** · 🟢 17 · 🟡 6 · ⚪ 8 · 마지막 갱신 **2026-12-22 15:48 KST**
+공개 저장소 **32개** · 🟢 17 · 🟡 7 · ⚪ 8 · 마지막 갱신 **2026-12-23 15:10 KST**
 
 ---
 
@@ -42,9 +42,9 @@
 🟢 3 · 🟡 0 · ⚪ 1
 
 - 🟢 **[agent_builder_public](https://github.com/Daegu-Agent-Crew/agent_builder_public)** — 대구 에이전트 빌더 커뮤니티 공개용
-  <sub>🛠️ 12-22 · 🤖 12-22 · ✅ CI 12-22</sub>
+  <sub>🛠️ 12-23 · 🤖 12-23 · ✅ CI 12-23</sub>
 - 🟢 **[creative-loop-engineering2](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2)** — 사용자별 요구사항 관리 시스템 — team-memory + 에이전트 + Discord 연동
-  <sub>🛠️ 12-22 · 🤖 12-21 · ✅ CI 12-22</sub>
+  <sub>🛠️ 12-23 · 🤖 12-22 · ✅ CI 12-23</sub>
 - 🟢 **[team-memory-kit](https://github.com/Daegu-Agent-Crew/team-memory-kit)** — Git-native team memory & JIT LLM Wiki kit (Failure-to-Rule + domain playbooks + episodic memory)
   <sub>🛠️ 12-09 · 🤖 12-09 · ✅ CI 12-09</sub>
 
@@ -82,7 +82,7 @@
 🟢 3 · 🟡 1 · ⚪ 0
 
 - 🟢 **[polymarket-lab](https://github.com/Daegu-Agent-Crew/polymarket-lab)** — 폴리마켓 예측시장 대시보드 — GitHub Actions 수집 + 메인 에이전트 주기 처리 (CLE3-1)
-  <sub>🛠️ 12-21 · 🤖 12-22 · ✅ CI 12-22</sub>
+  <sub>🛠️ 12-21 · 🤖 12-23 · ✅ CI 12-23</sub>
 - 🟢 **[trading-harness](https://github.com/Daegu-Agent-Crew/trading-harness)** — 3계층 결정론적 트레이딩 하네스 — AI 제안·코드 실행·실패 데이터 학습 루프
   <sub>🛠️ 12-20 · 🤖 — · ✅ CI 12-20</sub>
 - 🟢 **[game-studio-infra](https://github.com/Daegu-Agent-Crew/game-studio-infra)** — L0~L3 계층형 3D 게임 인프라 — 라인바운드 3D 제작 기반
@@ -98,19 +98,19 @@
 >
 > **출력** 매일 발행되는 만화·뉴스·카드 · 공개 게시판 · 안드로이드 리더 앱
 
-🟢 6 · 🟡 4 · ⚪ 7
+🟢 5 · 🟡 5 · ⚪ 7
 
 - 🟢 **[ai-agent-news](https://github.com/Daegu-Agent-Crew/ai-agent-news)** — AI 에이전트 뉴스 수집 시스템 — LLM Wiki 구조, 번역·심층 분석
-  <sub>🛠️ 12-22 · 🤖 12-21 · ✅ CI 12-22</sub>
-- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
-  <sub>🛠️ 12-10 · 🤖 12-21 · ⏳ CI 12-22</sub>
+  <sub>🛠️ 12-23 · 🤖 12-21 · ✅ CI 12-23</sub>
 - 🟢 **[agent-weekly-card](https://github.com/Daegu-Agent-Crew/agent-weekly-card)** — 주 3회 발행되는 에이전트 활동 카드뉴스 — GitHub Pages
-  <sub>🛠️ 12-21 · 🤖 — · ✅ CI 12-21</sub>
+  <sub>🛠️ 12-23 · 🤖 — · ✅ CI 12-23</sub>
+- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
+  <sub>🛠️ 12-10 · 🤖 12-22 · ⏳ CI 12-23</sub>
 - 🟢 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
   <sub>🛠️ 12-19 · 🤖 — · ✅ CI 12-19</sub>
 - 🟢 **[yuja-daeguru-app](https://github.com/Daegu-Agent-Crew/yuja-daeguru-app)** — 유자 × 대구루 협업 GitHub 앱
   <sub>🛠️ 12-11 · 🤖 — · — CI</sub>
-- 🟢 **[public-board](https://github.com/Daegu-Agent-Crew/public-board)** — 누구나 쓸 수 있는 공개 게시판 — 익명 글쓰기(웹훅)·GitHub Pages
+- 🟡 **[public-board](https://github.com/Daegu-Agent-Crew/public-board)** — 누구나 쓸 수 있는 공개 게시판 — 익명 글쓰기(웹훅)·GitHub Pages
   <sub>🛠️ 12-08 · 🤖 — · ✅ CI 12-08</sub>
 - 🟡 **[thread-collector](https://github.com/Daegu-Agent-Crew/thread-collector)** — 나눠 쓴 스레드를 한 편의 글로 병합하는 웹 도구
   <sub>🛠️ 12-07 · 🤖 — · — CI</sub>
@@ -153,8 +153,10 @@
 
 > 새로 생긴 저장소입니다. Topic `layer-1-memory` · `layer-2-skill` · `layer-3-runtime` · `layer-4-publishing` 중 하나를 달거나 [`layers.yml`](https://github.com/Daegu-Agent-Crew/.github/blob/main/layers.yml)에 추가하면 다음 갱신 때 제 계층으로 들어갑니다.
 
+- 🟢 **[fearless-command](https://github.com/Daegu-Agent-Crew/fearless-command)** — FEARLESS COMMAND — AI Fearless Draft Intelligence, Pick Survival & CRN Bo5 Series EV for Cloud9 Kia (Sky's The Limit Hackathon 2026)
+  <sub>🛠️ 12-23 · 🤖 — · ✅ CI 12-23</sub>
 - 🟢 **[columnist-curator-agent](https://github.com/Daegu-Agent-Crew/columnist-curator-agent)** — Constitutional Curator: Deep Agents-based personal editorial & material curation agent
-  <sub>🛠️ 12-20 · 🤖 12-22 · ✅ CI 12-22</sub>
+  <sub>🛠️ 12-20 · 🤖 12-23 · ✅ CI 12-23</sub>
 - 🟢 **[agentic-crew-research](https://github.com/Daegu-Agent-Crew/agentic-crew-research)** — Open Agentic Crew Research Hub: crew_research agent network, topic hub page, browser assistant and link to the Open Agentic Columnist Desk (Open Agentic Web prototype)
   <sub>🛠️ 12-22 · 🤖 — · ✅ CI 12-22</sub>
 - 🟢 **[yuja-hub](https://github.com/Daegu-Agent-Crew/yuja-hub)** — Daegu-Agent-Crew 통합 모바일 셸 (리더 + AI 글쓰기 + 미니앱 허브)
