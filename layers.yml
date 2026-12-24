@@ -87,6 +87,8 @@ layers:
       - trading-harness
       - polymarket-lab
       - creative-loop-engineering3
+      - columnist-curator-agent
+      - fearless-command
 
   - id: layer-4
     emoji: "📦"
@@ -116,3 +118,29 @@ layers:
       - creatorflow2-solana
       - creative-loop-engineering5
       - cle33
+      - yuja-hub
+      - agentic-crew-research
+      - daily-game-character-ai-insight
+
+# 비공개 저장소의 계층 분류.
+# 대문(profile/README.md)과 health_check.py는 공개 저장소만 조회하므로 layers[].repos 에
+# 비공개 이름을 섞지 않고 여기 따로 둔다(대문에 절대 노출되지 않음). 형식은 layers 와 같다.
+# 2026-12-24 기준 활성 비공개 10개. 아카이브된 비공개 3개(election2663-archive, dabstack,
+# agent_builder)는 적지 않았다.
+private_layers:
+  - id: layer-1
+    repos:
+      - team-memory
+      - agent-reverse-survey
+  - id: layer-3
+    repos:
+      - delphi-evidence-miner
+      - sandbox-steal-jam
+      - patent-harness
+  - id: layer-4
+    repos:
+      - three-body-comic
+      - dialogue-copilot-android
+      - ai-side-hustle-lab
+      - ai-writing-app
+      - creative-loop-engineering5-private
