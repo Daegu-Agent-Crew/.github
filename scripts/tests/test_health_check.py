@@ -145,6 +145,44 @@ class DailyTest(unittest.TestCase):
         self.assertEqual(rows[0]["error"], "HTTP 403")
 
 
+class DailyTargetsTest(unittest.TestCase):
+    def test_sf_daily_is_excluded_from_default_daily_targets(self):
+        # 2026-12-27 사용자 요청: 직접 중지한 sf-daily는 48시간+ 중단 경고에서 뺀다
+        self.assertNotIn("sf-daily", h.DEFAULT_DAILY_REPOS)
+        self.assertIn("ai-agent-news", h.DEFAULT_DAILY_REPOS)
+        self.assertIn("agent_builder_public", h.DEFAULT_DAILY_REPOS)
+
+    def test_default_run_does_not_query_or_report_sf_daily(self):
+        recent = (NOW - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
+        client = FakeClient(
+            {
+                "/repos/Daegu-Agent-Crew/ai-agent-news/commits": [
+                    {"commit": {"committer": {"date": recent}}}
+                ],
+                "/repos/Daegu-Agent-Crew/ai-agent-news/actions/runs": {"workflow_runs": []},
+                "/repos/Daegu-Agent-Crew/agent_builder_public/commits": [
+                    {"commit": {"committer": {"date": recent}}}
+                ],
+                "/repos/Daegu-Agent-Crew/agent_builder_public/actions/runs": {"workflow_runs": []},
+            }
+        )
+        out = io.StringIO()
+        env = {k: v for k, v in os.environ.items() if k != "DAILY_REPOS"}
+        env["DISCORD_WEBHOOK_URL"] = ""
+        with mock.patch("health_check.make_client", return_value=client), mock.patch(
+            "health_check.list_public_repos", return_value=[]
+        ), mock.patch.dict(os.environ, env, clear=True), mock.patch("sys.stdout", out):
+            code = h.main(["--dry-run", "--now", NOW.isoformat()])
+        self.assertEqual(code, 0)
+        paths = [path for path, _ in client.calls]
+        self.assertNotIn("/repos/Daegu-Agent-Crew/sf-daily/commits", paths)
+        self.assertNotIn("/repos/Daegu-Agent-Crew/sf-daily/actions/runs", paths)
+        self.assertIn("/repos/Daegu-Agent-Crew/ai-agent-news/commits", paths)
+        self.assertIn("/repos/Daegu-Agent-Crew/agent_builder_public/commits", paths)
+        self.assertNotIn("sf-daily", out.getvalue())
+        self.assertIn("이상 없음", out.getvalue())
+
+
 class CiCheckTest(unittest.TestCase):
     def test_two_consecutive_failures_are_flagged(self):
         client = FakeClient(

@@ -6,8 +6,9 @@
     python3 scripts/health_check.py --now 2026-12-14T00:00:00+00:00
 
 점검 항목 (3가지)
-  1. 데일리 레포(`sf-daily`, `ai-agent-news`, `agent_builder_public`)의 마지막 활동이
+  1. 데일리 레포(`ai-agent-news`, `agent_builder_public`)의 마지막 활동이
      48시간을 넘겼는지. 활동 = 마지막 커밋과 마지막 Actions 실행 중 더 최근 것.
+     (`sf-daily`는 2026-12-27 사용자 요청으로 제외 — 직접 중지한 파이프라인)
   2. `layers.yml`에 등록된 활성(비아카이브) 레포의 default 브랜치 CI가 최근 2회 이상
      연속 실패(failure·timed_out)인지.
   3. `layers.yml` 어디에도 분류되지 않은 공개 레포가 있는지.
@@ -57,7 +58,11 @@ from update_profile import (  # noqa: E402
 
 REPO_ROOT = HERE.parent
 
-DEFAULT_DAILY_REPOS = ("sf-daily", "ai-agent-news", "agent_builder_public")
+# 기본 데일리 점검 대상.
+# `sf-daily`는 2026-12-27 사용자 요청("sf 데일리 내가 중지 시켰어")으로 제외한다.
+# 의도적으로 멈춘 파이프라인이라 48시간+ 중단 경고를 띄우지 않는다.
+# 다시 가동하면 여기에 `sf-daily`를 되돌리거나 워크플로 env `DAILY_REPOS`로 덮어쓴다.
+DEFAULT_DAILY_REPOS = ("ai-agent-news", "agent_builder_public")
 DAILY_STALE_HOURS = 48
 CI_FAILURE_CONCLUSIONS = ("failure", "timed_out")
 CI_CONSECUTIVE_LIMIT = 2   # 이 횟수 이상 연속 실패면 알린다
