@@ -1,0 +1,79 @@
+# [초안] factory-gate 재사용 워크플로
+#
+# Pickle App 토큰은 .github/workflows/ 쓰기가 403이라(2026-12-24 설계서 §3.2 주의)
+# 같은 내용을 이 경로에 둔다. workflow 스코프가 있는 토큰(대구루 또는 GITHUB_PAT)으로
+#   Daegu-Agent-Crew/.github/.github/workflows/factory-gate.yml
+# 로 옮겨 푸시하면 호출 저장소에서 돈다.
+#
+# 호출 예: factory/workflows/factory-gate-caller.example.yml
+
+name: factory-gate
+
+on:
+  workflow_call:
+    inputs:
+      base_ref:
+        description: "변경 파일 기준 ref. 비우면 전체 검사 (PR: github.event.pull_request.base.sha, push: github.event.before)"
+        required: false
+        type: string
+        default: ""
+      target_path:
+        description: "호출 저장소 체크아웃 경로"
+        required: false
+        type: string
+        default: "target"
+
+permissions:
+  contents: read
+
+jobs:
+  factory-gate:
+    name: factory-gate (보안·권한·시크릿·워크플로)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@v7
+        with:
+          path: ${{ inputs.target_path }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve factory-core checkout ref
+        id: core-ref
+        shell: bash
+        env:
+          JOB_WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${JOB_WORKFLOW_SHA:-}" ]; then
+            echo "::error::factory-core 체크아웃 커밋을 정할 수 없습니다(job.workflow_sha 없음)." >&2
+            exit 1
+          fi
+          echo "ref=$JOB_WORKFLOW_SHA" >> "$GITHUB_OUTPUT"
+          echo "factory-core checkout ref: $JOB_WORKFLOW_SHA"
+
+      - name: Checkout factory core (Daegu-Agent-Crew/.github)
+        uses: actions/checkout@v7
+        with:
+          repository: Daegu-Agent-Crew/.github
+          ref: ${{ steps.core-ref.outputs.ref }}
+          path: .factory-core
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run factory-gate
+        shell: bash
+        env:
+          BASE_REF: ${{ inputs.base_ref }}
+          TARGET: ${{ inputs.target_path }}
+        run: |
+          set -euo pipefail
+          args=(--target "$TARGET" --policy .factory-core/factory/factory-gate.yml --rules .factory-core/factory/rules.json)
+          if [ -n "$BASE_REF" ] && [[ ! "$BASE_REF" =~ ^0+$ ]]; then
+            args+=(--base "$BASE_REF")
+          fi
+          python3 .factory-core/factory/factory_gate.py "${args[@]}"
