@@ -1,0 +1,20 @@
+# [초안] 앱 저장소의 .github/workflows/factory-gate.yml 에 넣는 호출 예 (10줄 남짓).
+# 먼저 factory-gate-reusable.yml 이 Daegu-Agent-Crew/.github/.github/workflows/factory-gate.yml 로
+# 올라가 있어야 한다. 최근 30일 활성 저장소 1~2곳부터 단계 적용한다(2026-12-25 제4회 회의).
+
+name: factory-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    uses: Daegu-Agent-Crew/.github/.github/workflows/factory-gate.yml@main
+    with:
+      base_ref: ${{ github.event.pull_request.base.sha || github.event.before || '' }}

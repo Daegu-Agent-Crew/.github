@@ -1,0 +1,54 @@
+# Daegu-Agent-Crew factory-gate 정책 (v1.0)
+#
+# 2026-12-29 제8회 대구루 전략 회의 3순위 합의 — factory-gate ↔ artifact-gate 경계 분리.
+#   artifact-gate v1.1.1 : files · url · freshness · delivery  (제작물 존재·도달·최신·전달 증거)
+#   factory-gate         : 보안 · 권한 · 시크릿 · 워크플로 변경 (artifact-gate 가 덮지 않는 영역만)
+# 파일 존재·URL·신선도·전달 증거는 여기서 다시 검사하지 않는다(중복 검사 제외).
+#
+# 이 파일은 검사기가 읽는 정책이다. 규칙 id의 심각도는 아래 block / warn 위치로 정해진다.
+#   block → hard fail, 종료 코드 1 (CI 빨간불)
+#   warn  → 경고,     종료 코드 0 (CI 통과, 로그의 [WARN] 줄을 주간 요약이 모은다)
+
+schema_version: "1.0"
+name: factory-gate
+title: "factory-gate — 경고(warn)·차단(block) 분리 게이트"
+
+boundary:
+  delegated_to_artifact_gate:
+    - files
+    - url
+    - freshness
+    - delivery
+  owned_here:
+    - secrets
+    - permissions
+    - workflow_changes
+    - repository_rules
+
+# block = hard fail (종료 코드 1). 하나라도 걸리면 CI가 실패한다.
+block:
+  secret-pattern: "추가·변경 파일에 시크릿/자격 증명 평문"
+  workflow-privileged-trigger: "pull_request_target 같은 특권 트리거 사용"
+  workflow-write-permission: "PR 트리거 워크플로에 쓰기 권한(write-all·*: write)"
+  workflow-unpinned-action: "액션을 커밋 SHA(40자리)가 아닌 태그·브랜치로 호출"
+  workflow-remote-shell: "원격 스크립트를 셸로 바로 실행(curl·wget | bash 등)"
+  workflow-script-injection: "run: 안에 ${{ github.event.* }} 같은 신뢰할 수 없는 식을 그대로 삽입"
+
+# warn = 경고 (종료 코드 0). CI는 통과하고 주간 요약에만 모은다.
+warn:
+  factory-manifest: ".factory.yml 없음 또는 해석 실패"
+  rule-coverage: "factory/rules.json 의 필수 규칙이 .factory.yml rules 에 빠짐"
+  conflict-marker: "병합 충돌 마커(<<<<<<< / ======= / >>>>>>>)가 남음"
+  agents-md: "AGENTS.md 없음"
+
+# 내용 검사에서 뺄 경로 (fnmatch, '**/' 는 어느 깊이든)
+ignore_paths:
+  secret-scan:
+    - "docs/*"
+    - "**/tests/*"
+    - "**/*.md"
+    - "package-lock.json"
+    - "*.lock"
+  conflict-marker:
+    - "package-lock.json"
+    - "*.lock"
