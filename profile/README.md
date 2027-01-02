@@ -29,7 +29,7 @@
 
 **범례** 🟢 14일 이내 · 🟡 15~60일 · ⚪ 60일+ (계층마다 하단 접힘) · 🛠️ 마지막 작업 커밋(사람·에이전트) · 🤖 마지막 정기 자동 커밋(스케줄·봇) · ✅/❌/⏳/⏸/— 최근 Actions 결과 · 🗄️ 아카이브
 
-공개 저장소 **37개** · 🟢 19 · 🟡 10 · ⚪ 8 · 마지막 갱신 **2027-01-01 16:06 KST**
+공개 저장소 **39개** · 🟢 20 · 🟡 11 · ⚪ 8 · 마지막 갱신 **2027-01-02 15:38 KST**
 
 ---
 
@@ -42,9 +42,9 @@
 🟢 2 · 🟡 1 · ⚪ 1
 
 - 🟢 **[agent_builder_public](https://github.com/Daegu-Agent-Crew/agent_builder_public)** — 대구 에이전트 빌더 커뮤니티 공개용
-  <sub>🛠️ 01-01 · 🤖 01-01 · ✅ CI 01-01</sub>
+  <sub>🛠️ 01-02 · 🤖 01-01 · ✅ CI 01-02</sub>
 - 🟢 **[creative-loop-engineering2](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2)** — 사용자별 요구사항 관리 시스템 — team-memory + 에이전트 + Discord 연동
-  <sub>🛠️ 2026.12.31 · 🤖 2026.12.31 · ✅ CI 01-01</sub>
+  <sub>🛠️ 01-02 · 🤖 01-01 · ✅ CI 01-02</sub>
 - 🟡 **[team-memory-kit](https://github.com/Daegu-Agent-Crew/team-memory-kit)** — Git-native team memory & JIT LLM Wiki kit (Failure-to-Rule + domain playbooks + episodic memory)
   <sub>🛠️ 2026.12.09 · 🤖 2026.12.09 · ✅ CI 2026.12.09</sub>
 
@@ -82,9 +82,9 @@
 🟢 6 · 🟡 0 · ⚪ 0
 
 - 🟢 **[polymarket-lab](https://github.com/Daegu-Agent-Crew/polymarket-lab)** — 폴리마켓 예측시장 대시보드 — GitHub Actions 수집 + 메인 에이전트 주기 처리 (CLE3-1)
-  <sub>🛠️ 2026.12.24 · 🤖 01-01 · ✅ CI 01-01</sub>
+  <sub>🛠️ 2026.12.24 · 🤖 01-02 · ⏳ CI 01-02</sub>
 - 🟢 **[columnist-curator-agent](https://github.com/Daegu-Agent-Crew/columnist-curator-agent)** — Constitutional Curator: Deep Agents-based personal editorial & material curation agent
-  <sub>🛠️ 2026.12.24 · 🤖 01-01 · ✅ CI 01-01</sub>
+  <sub>🛠️ 2026.12.24 · 🤖 01-02 · ✅ CI 01-02</sub>
 - 🟢 **[game-studio-infra](https://github.com/Daegu-Agent-Crew/game-studio-infra)** — L0~L3 계층형 3D 게임 인프라 — 라인바운드 3D 제작 기반
   <sub>🛠️ 2026.12.28 · 🤖 2026.12.09 · ✅ CI 2026.12.28</sub>
 - 🟢 **[trading-harness](https://github.com/Daegu-Agent-Crew/trading-harness)** — 3계층 결정론적 트레이딩 하네스 — AI 제안·코드 실행·실패 데이터 학습 루프
@@ -102,19 +102,19 @@
 >
 > **출력** 매일 발행되는 만화·뉴스·카드 · 공개 게시판 · 안드로이드 리더 앱
 
-🟢 6 · 🟡 7 · ⚪ 7
+🟢 5 · 🟡 8 · ⚪ 7
 
+- 🟢 **[ai-agent-news](https://github.com/Daegu-Agent-Crew/ai-agent-news)** — AI 에이전트 뉴스 수집 시스템 — LLM Wiki 구조, 번역·심층 분석
+  <sub>🛠️ 01-02 · 🤖 2026.12.31 · ✅ CI 01-02</sub>
+- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
+  <sub>🛠️ 2026.12.29 · 🤖 01-01 · ⏳ CI 01-02</sub>
 - 🟢 **[agent-weekly-card](https://github.com/Daegu-Agent-Crew/agent-weekly-card)** — 주 3회 발행되는 에이전트 활동 카드뉴스 — GitHub Pages
   <sub>🛠️ 01-01 · 🤖 — · ✅ CI 01-01</sub>
 - 🟢 **[thread-collector](https://github.com/Daegu-Agent-Crew/thread-collector)** — 나눠 쓴 스레드를 한 편의 글로 병합하는 웹 도구
   <sub>🛠️ 01-01 · 🤖 — · — CI</sub>
-- 🟢 **[ai-agent-news](https://github.com/Daegu-Agent-Crew/ai-agent-news)** — AI 에이전트 뉴스 수집 시스템 — LLM Wiki 구조, 번역·심층 분석
-  <sub>🛠️ 2026.12.31 · 🤖 2026.12.31 · ✅ CI 2026.12.31</sub>
-- 🟢 **[.github](https://github.com/Daegu-Agent-Crew/.github)** — 조직 대문과 자동화 워크플로 — 이 대문의 원본
-  <sub>🛠️ 2026.12.29 · 🤖 2026.12.31 · ⏳ CI 01-01</sub>
 - 🟢 **[agentic-crew-research](https://github.com/Daegu-Agent-Crew/agentic-crew-research)** — Open Agentic Crew Research Hub: crew_research agent network, topic hub page, browser assistant and link to the Open Agentic Columnist Desk (Open Agentic Web prototype)
   <sub>🛠️ 2026.12.24 · 🤖 — · ✅ CI 2026.12.24</sub>
-- 🟢 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
+- 🟡 **[sf-daily](https://github.com/Daegu-Agent-Crew/sf-daily)** — 매일 새로운 SF 소설 1페이지 만화 — 삼체 연재와 별개 시스템 (2026-11-17 회장님 지시)
   <sub>🛠️ 2026.12.19 · 🤖 — · ✅ CI 2026.12.19</sub>
 - 🟡 **[yuja-hub](https://github.com/Daegu-Agent-Crew/yuja-hub)** — Daegu-Agent-Crew 통합 모바일 셸 (리더 + AI 글쓰기 + 미니앱 허브)
   <sub>🛠️ 2026.12.17 · 🤖 — · ✅ CI 2026.12.17</sub>
@@ -163,8 +163,12 @@
 
 > 새로 생긴 저장소입니다. Topic `layer-1-memory` · `layer-2-skill` · `layer-3-runtime` · `layer-4-publishing` 중 하나를 달거나 [`layers.yml`](https://github.com/Daegu-Agent-Crew/.github/blob/main/layers.yml)에 추가하면 다음 갱신 때 제 계층으로 들어갑니다.
 
+- 🟢 **[rom-asset-studio](https://github.com/Daegu-Agent-Crew/rom-asset-studio)** — CLE2-40: local ROM execution and BYOK AI asset workbench; early 2D/3D prototype
+  <sub>🛠️ 01-02 · 🤖 — · ✅ CI 01-02</sub>
 - 🟢 **[image-pipeline](https://github.com/Daegu-Agent-Crew/image-pipeline)** — Daegu-Agent-Crew image production pipeline: SHA-256-pinned reference specs, batch scene generation via the images CLI, Pillow post-processing (Korean captions, chroma-key/sprite normalization, web optimization)
-  <sub>🛠️ 2026.12.31 · 🤖 — · ✅ CI 2026.12.31</sub>
+  <sub>🛠️ 01-02 · 🤖 — · ✅ CI 01-02</sub>
+- 🟢 **[ai-game-workshop](https://github.com/Daegu-Agent-Crew/ai-game-workshop)** — AI와 게임을 완성하며 배우는 한국어 게임 제작 튜토리얼 — CLE2-39
+  <sub>🛠️ 01-01 · 🤖 — · ✅ CI 01-01</sub>
 - 🟢 **[reference-pack](https://github.com/Daegu-Agent-Crew/reference-pack)** — 대구루 레퍼런스 팩 v1.0 — 고정 바닥선(floor) · 교체형 무드 팩(warm-paper-editorial) · 진화 루프 · 검증기
   <sub>🛠️ 2026.12.31 · 🤖 — · ✅ CI 2026.12.31</sub>
 - 🟢 **[genrank-radio](https://github.com/Daegu-Agent-Crew/genrank-radio)** — 주파수 한 칸 옆 — GenRank.com 주간 순위를 아날로그 FM 다이얼·절차적 환경음·15초 방송으로 듣는 라디오 (GenRank 공모전 2027 개발 트랙)
